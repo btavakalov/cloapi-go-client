@@ -1,12 +1,15 @@
 package servers
 
 import (
+	"encoding/json"
 	"fmt"
+	"strings"
+	"net/http"
+	"testing"
+
 	"github.com/clo-ru/cloapi-go-client/v2/clo"
 	intTesting "github.com/clo-ru/cloapi-go-client/v2/internal/testing"
 	"github.com/clo-ru/cloapi-go-client/v2/internal/testing/mocks"
-	"net/http"
-	"testing"
 )
 
 func TestServerCreateRequest_BuildRequest(t *testing.T) {
@@ -14,6 +17,31 @@ func TestServerCreateRequest_BuildRequest(t *testing.T) {
 	ID := "id"
 	req := &ServerCreateRequest{Body: b, ProjectID: ID}
 	intTesting.BuildTest(req, http.MethodPost, fmt.Sprintf(serverCreateEndpoint, mocks.MockUrl, ID), b, t)
+}
+
+func TestServerCreateBody_JSONUserData(t *testing.T) {
+	withData := ServerCreateBody{
+		Name:     "srv",
+		Image:    "img-id",
+		Flavor:   ServerFlavorBody{Ram: 2, Vcpus: 1},
+		UserData: "YWJj",
+	}
+	raw, err := json.Marshal(withData)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(raw), `"user_data":"YWJj"`) {
+		t.Fatalf("expected user_data in JSON, got %s", raw)
+	}
+
+	empty := ServerCreateBody{Name: "srv", Image: "img-id", Flavor: ServerFlavorBody{Ram: 2, Vcpus: 1}}
+	rawEmpty, err := json.Marshal(empty)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(rawEmpty), "user_data") {
+		t.Fatalf("expected empty user_data to be omitted, got %s", rawEmpty)
+	}
 }
 
 func TestServerCreateRequest_Make(t *testing.T) {
