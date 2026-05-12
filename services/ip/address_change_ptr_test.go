@@ -12,7 +12,7 @@ func TestAddressPtrChangeRequest_BuildRequest_BuildRequest(t *testing.T) {
 	b := AddressPtrChangeBody{Value: "val"}
 	dID := "address_id"
 	req := &AddressPtrChangeRequest{Body: b, AddressID: dID}
-	intTesting.BuildTest(req, http.MethodPost, fmt.Sprintf(addressPtrChangeEndpoint, mocks.MockUrl, dID), b, t)
+	intTesting.BuildTest(req, http.MethodPut, fmt.Sprintf(addressPtrChangeEndpoint, mocks.MockUrl, dID), b, t)
 }
 
 func TestAddressPtrChangeRequest_Make(t *testing.T) {

@@ -31,5 +31,5 @@ func (r *AddressPtrChangeRequest) Build(ctx context.Context, baseUrl string, aut
 	if err != nil {
 		return nil, err
 	}
-	return r.BuildRaw(ctx, http.MethodPost, fmt.Sprintf(addressPtrChangeEndpoint, baseUrl, r.AddressID), authToken, body)
+	return r.BuildRaw(ctx, http.MethodPut, fmt.Sprintf(addressPtrChangeEndpoint, baseUrl, r.AddressID), authToken, body)
 }
